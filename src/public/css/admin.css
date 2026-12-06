@@ -6,8 +6,8 @@
   --card: #ffffff;
   --line: #e7e4de;
   --muted: #7a776f;
-  --accent: #f27a1a;
-  --accent-dark: #d9650b;
+  --accent: #b08d57;
+  --accent-dark: #8f6f3e;
   --danger: #c4372b;
   --ok: #2f8f5b;
 }
@@ -60,7 +60,7 @@ a:hover {
   height: 12px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(242, 122, 26, 0.25);
+  box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.25);
 }
 .aw-logo .tag {
   padding: 3px 8px;
@@ -195,7 +195,7 @@ a:hover {
 .aw-home .sphere path {
   fill: url(#sphereGradient);
   stroke-width: 1px;
-  stroke: rgba(242, 122, 26, 0.35);
+  stroke: rgba(176, 141, 87, 0.35);
   backface-visibility: hidden;
 }
 
