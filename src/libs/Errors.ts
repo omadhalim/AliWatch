@@ -10,23 +10,25 @@ export enum HttpCode {
 }
 
 export enum Message {
-  SOMETHING_WENT_WRONG = "something went wrong!",
+  SOMETHING_WENT_WRONG = "Something went wrong!",
   NO_DATA_FOUND = "No data is found!",
   CREATE_FAILED = "Create is failed!",
   UPDATE_FAILED = "Update is failed!",
-  UPDATED_FAILED = "Update is failed!",
 
   USED_NICK_PHONE = "You are inserting already used nick or phone!",
   TOKEN_CREATION_FAILED = "Token creation error!",
   NO_MEMBER_NICK = "No member with that member nick!",
-  BLOCKED_USER = "You have been blocked, contact restaurant!",
+  BLOCKED_USER = "You have been blocked, contact AliWatch support!",
   WRONG_PASSWORD = "Wrong password, please try again!",
   NOT_AUTHENTICATED = "You are not authenticated, Please login first!",
 
+  EMPTY_ORDER = "Your basket is empty!",
+  OUT_OF_STOCK = "Sorry, one of the watches is out of stock!",
+  WRONG_ORDER_STATUS = "This order status change is not allowed!",
 }
 
 class Errors extends Error {
-  public code:HttpCode;
+  public code: HttpCode;
   public message: Message;
 
   static standard = {
@@ -34,7 +36,7 @@ class Errors extends Error {
     message: Message.SOMETHING_WENT_WRONG,
   };
 
-  constructor(statusCode: HttpCode, statusMessage: Message){
+  constructor(statusCode: HttpCode, statusMessage: Message) {
     super();
     this.code = statusCode;
     this.message = statusMessage;

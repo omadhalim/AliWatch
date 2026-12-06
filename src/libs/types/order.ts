@@ -2,7 +2,6 @@ import { ObjectId } from "mongoose";
 import { OrderStatus } from "../enums/order.enum";
 import { Product } from "./product";
 
-
 export interface OrderItem {
   _id: ObjectId;
   itemQuantity: number;
@@ -12,7 +11,6 @@ export interface OrderItem {
   createdAt: Date;
   updatedAt: Date;
 }
-
 
 export interface Order {
   _id: ObjectId;
@@ -27,10 +25,14 @@ export interface Order {
   productData: Product[];
 }
 
+/**
+ * What the client sends for each basket line.
+ * itemPrice is ignored by the server: prices always come from the database.
+ */
 export interface OrderItemInput {
   itemQuantity: number;
-  itemPrice: number;
-  productId: ObjectId;
+  itemPrice?: number;
+  productId: ObjectId | string;
   orderId?: ObjectId;
 }
 
