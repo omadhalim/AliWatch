@@ -27,15 +27,18 @@ app.use(
   })
 );
 app.use(express.static(path.join(__dirname,"public")));
-app.use("/uploads", express.static(path.join(process.cwd(), "uploads"))); // <-- shu qator
+// Watch and member photos: new uploads get new file names, so the browser may keep them for a week
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads"), { maxAge: "7d" }));
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan(MORGAN_FORMAT));
 
-/** 2-SESSIONS */
-
+/** 2-SESSIONS (admin panel only) */
+// The shop signs members in with the JWT accessToken cookie, so only /admin needs a session.
+// Mounted globally, every shop request created and saved a session in MongoDB Atlas.
  app.use(
+   "/admin",
    session({
     secret: String(process.env.SESSION_SECRET),
     cookie: {
@@ -47,7 +50,7 @@ app.use(morgan(MORGAN_FORMAT));
    })
  ); 
 
- app.use(function(req, res, next) {
+ app.use("/admin", function(req, res, next) {
   const sessionInstance = req.session as T;
   res.locals.member = sessionInstance.member;
   next();
