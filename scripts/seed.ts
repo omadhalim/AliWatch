@@ -74,11 +74,12 @@ const WATCHES: Seed[] = [
   { brand: B.SEIKO, name: "Prospex 62MAS Reissue", category: C.DIVER, price: 3200, stock: 4, size: 40, material: M.STEEL, movement: V.AUTOMATIC, water: 200, views: 7, images: img("seiko-62mas-1"), desc: "A faithful tribute to Seiko's first diver from 1965, with a modern movement inside." },
 ];
 
+// Portraits: Unsplash (free licence), stored in uploads/members
 const COLLECTORS = [
-  { memberNick: "Jasur", memberPoints: 7, memberAddress: "Tashkent" },
-  { memberNick: "Timur", memberPoints: 5, memberAddress: "Samarkand" },
-  { memberNick: "Sardor", memberPoints: 4, memberAddress: "Bukhara" },
-  { memberNick: "Bekzod", memberPoints: 2, memberAddress: "Seoul" },
+  { memberNick: "Arthur", memberPoints: 7, memberAddress: "Mumbai", memberImage: "uploads/members/collector-arthur.jpg" },
+  { memberNick: "Edward", memberPoints: 5, memberAddress: "London", memberImage: "uploads/members/collector-edward.jpg" },
+  { memberNick: "Oliver", memberPoints: 4, memberAddress: "Dubai", memberImage: "uploads/members/collector-oliver.jpg" },
+  { memberNick: "Henry", memberPoints: 2, memberAddress: "Seoul", memberImage: "uploads/members/collector-henry.jpg" },
 ];
 
 const randomPassword = () => crypto.randomBytes(9).toString("base64url");
@@ -112,7 +113,11 @@ async function ensureAdmin() {
 async function ensureCollectors() {
   for (const [i, c] of COLLECTORS.entries()) {
     const found = await MemberModel.findOne({ memberNick: c.memberNick }).exec();
-    if (found) continue;
+    if (found) {
+      // Keep the portrait in place when the seed runs again
+      if (!found.memberImage) await MemberModel.updateOne({ _id: found._id }, { memberImage: c.memberImage }).exec();
+      continue;
+    }
     await MemberModel.create({
       ...c,
       memberType: MemberType.USER,
