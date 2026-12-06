@@ -1,233 +1,191 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/products.css" />
+<%
+  const label = (v) => String(v || '').split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+  const money = (n) => '$' + Number(n || 0).toLocaleString('en-US');
+  const brands = ['ROLEX','OMEGA','PATEK_PHILIPPE','AUDEMARS_PIGUET','CARTIER','TUDOR','IWC','BREITLING','TAG_HEUER','SEIKO'];
+  const categories = ['DIVER','CHRONOGRAPH','DRESS','GMT','PILOT','SPORT'];
+  const materials = ['STEEL','GOLD','ROSE_GOLD','PLATINUM','TITANIUM','CERAMIC'];
+  const movements = ['AUTOMATIC','MANUAL','QUARTZ'];
+  const onSale = products.filter(p => p.productStatus === 'PROCESS').length;
+  const lowStock = products.filter(p => p.productLeftCount <= 2).length;
+  const stockValue = products.reduce((s, p) => s + p.productPrice * p.productLeftCount, 0);
+%>
 
 <body>
-  <div class="products-container">
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/">Home</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Menu</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/user/all">Users</a>
-        </li>
-        <li
-          class="nav-item"
-          style="cursor: pointer"
-          onclick="return confirm('Do you want to logout?')"
-        >
-          <a class="nav-link" href="/admin/logout">Logout</a>
-        </li>
-      </ul>
+  <%- include('includes/nav', { active: 'products' }) %>
+
+  <main class="aw-page">
+    <div class="aw-page-head">
+      <div>
+        <h1>Watches</h1>
+        <p>Every watch in the store. Only watches marked <b>PROCESS</b> are shown on the website.</p>
+      </div>
+      <button class="aw-btn" id="process-btn">Add watch <span class="arrow">+</span></button>
     </div>
 
-    <div class="restaurant-menu-frame">
-      <div class="board">
-        <div class="dishes-table">
-          <span class="new-dish-txt" style="margin-bottom: 30px">
-            RESTAURANT MENU
-          </span>
-          <table class="table table-bordered table-hover">
-            <thead class="thead-light">
-              <tr class="thead-light">
-                <th scope="col">T/r</th>
-                <th scope="col">Product Name</th>
-                <th scope="col">Product Type</th>
-                <th scope="col">Product Volume</th>
-                <th scope="col">Product Price</th>
-                <th scope="col">Product Left Count</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <!--  LOOP PRODUCTS: START  -->
-             <% products.map(function(value, key) { %> 
-            <tbody style="background: white">
-              <td><%= key + 1 %></td>
-              <td><%= value.productName %></td>
-              <td><%= value.productCollection %></td>
-              <td><%= value.productCollection === 'DRINK' ? value.productVolume : 
-                value.productSize %>
-              </td>
-              <td><%= value.productPrice %></td>
-              <td><%= value.productLeftCount %></td>
-              <td>
-                <select class="spec-select new-product-status" 
-                id="<%= value._id %>"
-                >
-                  <option value="PAUSE" <%=value.productStatus === 'PAUSE' ? 'selected' : ''%>>PAUSE</option>
-                  <option value="PROCESS" <%=value.productStatus === 'PROCESS' ? 'selected' : ''%>>PROCESS</option>
-                  <option value="DELETE" <%=value.productStatus === 'DELETE' ? 'selected' : ''%>>DELETE</option>
-                </select>
-              </td>
-            </tbody>
-            <% }) %>
-          </table>
-          <div
-            class="long-input"
-            style="align-items: flex-end; margin-bottom: 25px"
-          >
-            <button class="btn btn-primary" id="process-btn">
-              New Product
-            </button>
-          </div>
+    <div class="aw-stats">
+      <div class="aw-stat"><div class="label">All watches</div><div class="value"><%= products.length %></div></div>
+      <div class="aw-stat"><div class="label">On sale</div><div class="value"><%= onSale %></div></div>
+      <div class="aw-stat"><div class="label">Low stock (≤ 2)</div><div class="value"><%= lowStock %></div></div>
+      <div class="aw-stat"><div class="label">Stock value</div><div class="value"><%= money(stockValue) %></div></div>
+    </div>
+
+    <form
+      onsubmit="return validateForm()"
+      action="/admin/product/create"
+      method="POST"
+      class="aw-form dish-container"
+      enctype="multipart/form-data"
+    >
+      <h3>New watch</h3>
+      <input name="productStatus" value="PAUSE" class="product-status" hidden />
+
+      <div class="aw-row">
+        <div class="aw-field">
+          <label>Brand *</label>
+          <select name="productBrand" class="product-brand">
+            <% brands.forEach(b => { %><option value="<%= b %>"><%= label(b) %></option><% }) %>
+          </select>
         </div>
-        <form
-        onsubmit="return validateForm()"
-          action="/admin/product/create"
-          method="POST"
-          class="dish-container"
-          enctype="multipart/form-data"
-        >
-          <div class="long-input" style="display: flex; align-items: center">
-            <span class="new-dish-txt">NEW PRODUCT DETAIL</span>
-          </div>
-          <div class="login-input-frame">
-            <div class="long-input">
-              <label>Product Name</label>
-              <input
-                type="text"
-                placeholder="Name"
-                name="productName"
-                class="product-name"
-              />
-            </div>
+        <div class="aw-field" style="grid-column: span 2">
+          <label>Model name *</label>
+          <input type="text" name="productName" class="product-name" placeholder="Submariner Date 41" />
+        </div>
+        <div class="aw-field">
+          <label>Category *</label>
+          <select name="productCollection" class="product-collection">
+            <% categories.forEach(c => { %><option value="<%= c %>"><%= label(c) %></option><% }) %>
+          </select>
+        </div>
+      </div>
+
+      <div class="aw-row">
+        <div class="aw-field">
+          <label>Price, $ *</label>
+          <input type="number" min="0" name="productPrice" class="product-price" placeholder="12500" />
+        </div>
+        <div class="aw-field">
+          <label>Old price, $ (optional)</label>
+          <input type="number" min="0" name="productOldPrice" placeholder="13900" />
+        </div>
+        <div class="aw-field">
+          <label>Stock *</label>
+          <input type="number" min="0" name="productLeftCount" class="product-left-count" placeholder="5" />
+        </div>
+        <div class="aw-field">
+          <label>Case size, mm *</label>
+          <input type="number" min="20" max="60" name="productCaseSize" class="product-case-size" placeholder="41" />
+        </div>
+      </div>
+
+      <div class="aw-row">
+        <div class="aw-field">
+          <label>Material</label>
+          <select name="productMaterial">
+            <% materials.forEach(m => { %><option value="<%= m %>"><%= label(m) %></option><% }) %>
+          </select>
+        </div>
+        <div class="aw-field">
+          <label>Movement</label>
+          <select name="productMovement">
+            <% movements.forEach(m => { %><option value="<%= m %>"><%= label(m) %></option><% }) %>
+          </select>
+        </div>
+        <div class="aw-field">
+          <label>Water resistance, m</label>
+          <input type="number" min="0" name="productWaterResistance" placeholder="100" />
+        </div>
+        <div></div>
+      </div>
+
+      <div class="aw-field">
+        <label>Description *</label>
+        <textarea name="productDesc" class="product-desc" placeholder="What makes this watch special…"></textarea>
+      </div>
+
+      <div class="aw-field">
+        <label>Images (first one is the main photo) *</label>
+        <div class="aw-images">
+          <% for (let i = 1; i <= 5; i++) { %>
+          <div class="aw-image-box">
+            <img src="/img/upload.svg" class="placeholder" id="image-section-<%= i %>" alt="" />
             <input
-              name="productStatus"
-              value="PAUSE"
-              class="product-status"
-              hidden
+              type="file"
+              name="productImages"
+              class="image-<%= i %>"
+              accept=".jpg,.jpeg,.png,.webp"
+              <%= i === 1 ? 'required' : '' %>
+              onchange="previewFileHandler(this, <%= i %>)"
             />
           </div>
-          <div class="half-input-frame">
-            <div class="half-input">
-              <label>Product Price</label>
-              <input
-                type="number"
-                placeholder="Price"
-                name="productPrice"
-                class="product-price"
-              />
-            </div>
-            <div class="half-input">
-              <label>Product Left Counts</label>
-              <input
-                type="number"
-                placeholder="Counts"
-                name="productLeftCount"
-                class="product-left-count"
-              />
-            </div>
-          </div>
-          <div class="half-input-frame">
-            <div class="half-input">
-              <label>Product Type</label>
-              <select class="product-collection" name="productCollection">
-                <option value="DISH" selected>Dish</option>
-                <option value="SALAD">Salad</option>
-                <option value="DESSERT">Dessert</option>
-                <option value="DRINK">Drink</option>
-                <option value="OTHER">Other</option>
-              </select>
-            </div>
-
-            <div class="half-input" id="product-collection">
-              <label>Dish Volume</label>
-              <select class="product-size" name="productSize">
-                <option value="SMALL">Small</option>
-                <option value="NORMAL" selected>Normal</option>
-                <option value="LARGE">Large</option>
-                <option value="SET">Set</option>
-              </select>
-            </div>
-
-            <div class="half-input" id="product-volume" style="display: none">
-              <label>Drink Volume</label>
-              <select class="product-volume" name="productVolume">
-                <option value="0.5">0,5 liters</option>
-                <option value="1" selected>1 liters</option>
-                <option value="1.2">1,2 liters</option>
-                <option value="1.5">1,5 liters</option>
-                <option value="2">2 liters</option>
-              </select>
-            </div>
-          </div>
-          <div class="long-input">
-            <label>Product Description</label>
-            <textarea name="productDesc" class="product-desc"></textarea>
-          </div>
-
-          <div class="img-frame">
-            <label>Product Images</label>
-            <div class="media-frame">
-              <div class="upload-img-box">
-                <img src="/img/upload.svg" class="1" id="image-section-1" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-one"
-                  required
-                  onchange="previewFileHandler(this, 1)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/img/upload.svg" class="2" id="image-section-2" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-two"
-                   onchange="previewFileHandler(this, 2)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/img/upload.svg" class="3" id="image-section-3" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-three"
-                  onchange="previewFileHandler(this, 3)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/img/upload.svg" class="4" id="image-section-4" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-four"
-                  onchange="previewFileHandler(this, 4)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/img/upload.svg" class="5" id="image-section-5" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-five"
-                  onchange="previewFileHandler(this, 5)"
-                />
-              </div>
-              <input name="restaurantIid" class="restaurant-id" hidden />
-            </div>
-          </div>
-
-          <div class="operation-buttons">
-            <button class="btn btn-danger" id="cancel-btn">Cancel</button>
-            <button type="submit" class="btn btn-primary" id="create-btn">
-              Create
-            </button>
-          </div>
-        </form>
+          <% } %>
+        </div>
       </div>
+
+      <div class="actions">
+        <button type="button" class="aw-btn ghost" id="cancel-btn">Cancel</button>
+        <button type="submit" class="aw-btn" id="create-btn">Create watch <span class="arrow">→</span></button>
+      </div>
+    </form>
+
+    <div class="aw-table-wrap" style="margin-top: 24px">
+      <% if (!products.length) { %>
+      <div class="aw-empty">No watches yet — press “Add watch”.</div>
+      <% } else { %>
+      <table class="aw-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th></th>
+            <th>Watch</th>
+            <th>Category</th>
+            <th>Case · Material · Movement</th>
+            <th>Price, $</th>
+            <th>Stock</th>
+            <th>Views</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function (value, key) { %>
+          <tr>
+            <td><%= key + 1 %></td>
+            <td>
+              <% if (value.productImages && value.productImages[0]) { %>
+              <img class="thumb" src="/<%= value.productImages[0] %>" alt="" />
+              <% } %>
+            </td>
+            <td>
+              <div class="brand"><%= label(value.productBrand) %></div>
+              <div class="name"><%= value.productName %></div>
+            </td>
+            <td><span class="aw-pill"><%= label(value.productCollection) %></span></td>
+            <td><%= value.productCaseSize %> mm · <%= label(value.productMaterial) %> · <%= label(value.productMovement) %></td>
+            <td>
+              <input class="inline product-field" data-id="<%= value._id %>" data-field="productPrice" type="number" min="0" value="<%= value.productPrice %>" />
+              <% if (value.productOldPrice > value.productPrice) { %>
+              <div class="old"><%= money(value.productOldPrice) %></div>
+              <% } %>
+            </td>
+            <td>
+              <input class="inline small product-field" data-id="<%= value._id %>" data-field="productLeftCount" type="number" min="0" value="<%= value.productLeftCount %>" />
+            </td>
+            <td><%= value.productViews %></td>
+            <td>
+              <select class="aw-select new-product-status <%= value.productStatus %>" id="<%= value._id %>">
+                <option value="PAUSE" <%= value.productStatus === 'PAUSE' ? 'selected' : '' %>>PAUSE</option>
+                <option value="PROCESS" <%= value.productStatus === 'PROCESS' ? 'selected' : '' %>>PROCESS</option>
+                <option value="DELETE" <%= value.productStatus === 'DELETE' ? 'selected' : '' %>>DELETE</option>
+              </select>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
     </div>
-  </div>
+  </main>
 
   <script type="text/javascript" src="/js/products.js"></script>
 </body>

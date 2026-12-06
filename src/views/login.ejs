@@ -1,45 +1,28 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/login.css" />
-
 <body>
-  <form class="login-container" action="/admin/login" METHOD="POST">
-    <div class="login-frame">
-      <div class="login-top">
-        <span>Enter</span>
-        <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-        <p>
-          Not registered yet?
-          <a href="/admin/signup" style="color: #6440fb">Signup</a>
-        </p>
+  <%- include('includes/nav', { active: 'login' }) %>
+
+  <div class="aw-auth">
+    <form class="aw-card" action="/admin/login" method="POST">
+      <h2>Welcome back</h2>
+      <div class="sub">
+        Sign in to manage the AliWatch store. No account yet?
+        <a href="/admin/signup">Signup</a>
       </div>
-      <div class="login-input-frame">
-        <div class="login-input-container">
-          <label>Restaurant *</label>
-          <input
-            type="text"
-            name="memberNick"
-            class="member-nick"
-            placeholder="Username"
-            value=""
-            required
-          />
-        </div>
-        <div class="login-input-container">
-          <label>Password *</label>
-          <input
-            type="password"
-            name="memberPassword"
-            class="member-password"
-            placeholder="Password"
-            value=""
-            required
-          />
-        </div>
+
+      <div class="aw-field">
+        <label>Admin nick *</label>
+        <input type="text" name="memberNick" class="member-nick" placeholder="Nick" required />
       </div>
-      <button class="login-btn btn" name="login" type="submit">Login</button>
-    </div>
-  </form>
+      <div class="aw-field">
+        <label>Password *</label>
+        <input type="password" name="memberPassword" class="member-password" placeholder="Password" required />
+      </div>
+
+      <button class="aw-btn" type="submit">Login <span class="arrow">→</span></button>
+    </form>
+  </div>
 </body>
 
 <%- include('includes/footer') %>

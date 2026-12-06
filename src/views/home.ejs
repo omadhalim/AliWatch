@@ -1,38 +1,27 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/home.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 
 <body>
-  <div class="home-container">
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin">Home</a>
-        </li>
-        <% if(!member) { %>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/signup">Signup</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/login">Login</a>
-        </li>
+  <%- include('includes/nav', { active: 'home' }) %>
+
+  <section class="aw-home">
+    <div>
+      <div class="eyebrow">AliWatch · Store admin</div>
+      <h1>Curate timeless<br />watches for<br />modern gentlemen.</h1>
+      <p>
+        Add new watches, set prices and stock, put them on sale and look after
+        customers — everything the AliWatch website shows comes from here.
+      </p>
+      <div class="actions">
+        <% if (member) { %>
+        <a class="aw-btn accent" href="/admin/product/all">Manage watches <span class="arrow">→</span></a>
+        <a class="aw-btn light" href="/admin/user/all">Customers</a>
         <% } else { %>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Menu</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/user/all">Users</a>
-        </li>
-        <li
-          class="nav-item"
-          style="cursor: pointer"
-          onclick="return confirm('Do you want to logout?')"
-        >
-          <a class="nav-link" href="/admin/logout">Logout</a>
-        </li>
+        <a class="aw-btn accent" href="/admin/login">Login <span class="arrow">→</span></a>
+        <a class="aw-btn light" href="/admin/signup">Create admin</a>
         <% } %>
-      </ul>
+      </div>
     </div>
 
     <div class="animation-frame">
@@ -47,9 +36,9 @@
                 y1="0%"
                 y2="15%"
               >
-                <stop stop-color="#373734" offset="0%" />
-                <stop stop-color="#242423" offset="50%" />
-                <stop stop-color="#0D0D0C" offset="100%" />
+                <stop stop-color="#3a3a3a" offset="0%" />
+                <stop stop-color="#1c1c1c" offset="50%" />
+                <stop stop-color="#0b0b0b" offset="100%" />
               </linearGradient>
             </defs>
             <path
@@ -119,7 +108,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <script type="text/javascript" src="/js/home.js"></script>
 </body>

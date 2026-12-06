@@ -76,7 +76,11 @@ productController.createNewProduct = async (req: AdminRequest, res: Response) =>
        if (!req.files?.length)
         throw new Errors(HttpCode.INTERNAL_SERVER_ERROR, Message.CREATE_FAILED);
 
-       const data: ProductInput = req.body;    // Requestdan kelayotgan pathni olyapmiz
+       const data: ProductInput = req.body;
+       // Empty optional fields from the form fall back to schema defaults
+       for (const key of Object.keys(data) as (keyof ProductInput)[]) {
+         if ((data[key] as unknown) === "") delete data[key];
+       }
        data.productImages = req.files?.map(ele => {
        return ele.path.replace(/\\/g, "/");
        });

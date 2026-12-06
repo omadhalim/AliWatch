@@ -1,0 +1,18 @@
+<nav class="aw-nav">
+  <a class="aw-logo" href="/admin">
+    <span class="dot"></span>
+    ALIWATCH
+    <span class="tag">ADMIN</span>
+  </a>
+  <ul class="aw-links">
+    <li><a href="/admin" class="<%= active === 'home' ? 'active' : '' %>">Home</a></li>
+    <% if (member) { %>
+    <li><a href="/admin/product/all" class="<%= active === 'products' ? 'active' : '' %>">Watches</a></li>
+    <li><a href="/admin/user/all" class="<%= active === 'users' ? 'active' : '' %>">Customers</a></li>
+    <li><a href="/admin/logout" onclick="return confirm('Do you want to logout?')">Logout</a></li>
+    <% } else { %>
+    <li><a href="/admin/login" class="<%= active === 'login' ? 'active' : '' %>">Login</a></li>
+    <li><a href="/admin/signup" class="<%= active === 'signup' ? 'active' : '' %>">Signup</a></li>
+    <% } %>
+  </ul>
+</nav>
