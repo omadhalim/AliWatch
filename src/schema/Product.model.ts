@@ -1,16 +1,13 @@
 import mongoose, { Schema } from "mongoose";
 import {
+  ProductBrand,
   ProductCollection,
-  ProductSize,
+  ProductMaterial,
+  ProductMovement,
   ProductStatus,
-  ProductVolume,
 } from "../libs/enums/product.enum";
 
-// Numeric enum: Object.values() also returns the keys, so keep numbers only
-const productVolumeValues = Object.values(ProductVolume).filter(
-  (value): value is number => typeof value === "number"
-);
-
+/** A men's luxury watch */
 const productSchema = new Schema(
   {
     productStatus: {
@@ -23,19 +20,30 @@ const productSchema = new Schema(
       enum: Object.values(ProductCollection),
       required: true,
     },
-    productName: { type: String, required: true },
-    productPrice: { type: Number, required: true },
-    productLeftCount: { type: Number, required: true },
-    productSize: {
+    productBrand: {
       type: String,
-      enum: Object.values(ProductSize),
-      default: ProductSize.NORMAL,
+      enum: Object.values(ProductBrand),
+      required: true,
     },
-    productVolume: {
-      type: Number,
-      enum: productVolumeValues,
-      default: ProductVolume.ONE,
+    productName: { type: String, required: true },
+    productPrice: { type: Number, required: true, min: 0 },
+    /** Price before discount; 0 means there is no discount */
+    productOldPrice: { type: Number, default: 0, min: 0 },
+    productLeftCount: { type: Number, required: true, min: 0 },
+    /** Case diameter in millimetres */
+    productCaseSize: { type: Number, required: true, min: 20, max: 60 },
+    productMaterial: {
+      type: String,
+      enum: Object.values(ProductMaterial),
+      default: ProductMaterial.STEEL,
     },
+    productMovement: {
+      type: String,
+      enum: Object.values(ProductMovement),
+      default: ProductMovement.AUTOMATIC,
+    },
+    /** Water resistance in metres */
+    productWaterResistance: { type: Number, default: 100, min: 0 },
     productDesc: { type: String, required: true },
     productImages: { type: [String], default: [] },
     productViews: { type: Number, default: 0 },
@@ -43,9 +51,6 @@ const productSchema = new Schema(
   { timestamps: true }
 );
 
-productSchema.index(
-  { productName: 1, productSize: 1, productVolume: 1 },
-  { unique: true }
-);
+productSchema.index({ productBrand: 1, productName: 1 }, { unique: true });
 
 export default mongoose.model("Product", productSchema);

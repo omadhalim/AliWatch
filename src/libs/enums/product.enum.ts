@@ -1,28 +1,43 @@
-export enum ProductSize {
-    SMALL = "SMALL",
-    NORMAL = "NORMAL",
-    LARGE = "LARGE",
-    SET = "SET",
-}
-
-export enum ProductVolume {
-    HALF = 0.5,
-    ONE = 1,
-    ONE_POINT_TWO = 1.2,
-    ONE_POINT_FIVE = 1.5,
-    TWO = 2,
-}
-
 export enum ProductStatus {
-    PAUSE = "PAUSE",
-    PROCESS = "PROCESS",
-    DELETE = "DELETE",
+  PAUSE = "PAUSE",
+  PROCESS = "PROCESS",
+  DELETE = "DELETE",
 }
 
+/** Watch category (kept as "collection" so the API matches Burak's) */
 export enum ProductCollection {
-    DISH = "DISH",
-    SALAD = "SALAD",
-    DESSERT = "DESSERT",
-    DRINK = "DRINK",
-    OTHER = "OTHER",
+  DIVER = "DIVER",
+  CHRONOGRAPH = "CHRONOGRAPH",
+  DRESS = "DRESS",
+  GMT = "GMT",
+  PILOT = "PILOT",
+  SPORT = "SPORT",
+}
+
+export enum ProductBrand {
+  ROLEX = "ROLEX",
+  OMEGA = "OMEGA",
+  PATEK_PHILIPPE = "PATEK_PHILIPPE",
+  AUDEMARS_PIGUET = "AUDEMARS_PIGUET",
+  CARTIER = "CARTIER",
+  TUDOR = "TUDOR",
+  IWC = "IWC",
+  BREITLING = "BREITLING",
+  TAG_HEUER = "TAG_HEUER",
+  SEIKO = "SEIKO",
+}
+
+export enum ProductMaterial {
+  STEEL = "STEEL",
+  GOLD = "GOLD",
+  ROSE_GOLD = "ROSE_GOLD",
+  PLATINUM = "PLATINUM",
+  TITANIUM = "TITANIUM",
+  CERAMIC = "CERAMIC",
+}
+
+export enum ProductMovement {
+  AUTOMATIC = "AUTOMATIC",
+  MANUAL = "MANUAL",
+  QUARTZ = "QUARTZ",
 }

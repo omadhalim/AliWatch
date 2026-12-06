@@ -4,7 +4,7 @@ import { T } from "../libs/types/common";
 import ProductService from "../models/Product.service";
 import { ProductInput, ProductInquiry } from "../libs/types/product";
 import { AdminRequest, ExtendedRequest } from "../libs/types/member";
-import { ProductCollection } from "../libs/enums/product.enum";
+import { ProductBrand, ProductCollection } from "../libs/enums/product.enum";
 
 const productService = new ProductService();
 
@@ -14,7 +14,8 @@ const productController: T = {};
  productController.getProducts = async (req: Request, res: Response) => {
     try {
         console.log("getProducts");
-      const { page, limit, order, productCollection, search } = req.query;
+      const { page, limit, order, productCollection, productBrand, search } =
+        req.query;
      const inquiry: ProductInquiry = {
   order: String(order),
   page: Number(page),
@@ -25,6 +26,7 @@ if (productCollection) {
   inquiry.productCollection = productCollection as ProductCollection;
 }
 
+if (productBrand) inquiry.productBrand = productBrand as ProductBrand;
 if (search) inquiry.search = String(search);
 
 const result = await productService.getProducts(inquiry);
@@ -57,7 +59,6 @@ productController.getAllProducts = async (req:Request, res: Response) => {
     try {
         console.log("getAllProducts");
         const data = await productService.getAllProducts();
-        console.log("products:", data);
         
         res.render("products", { products: data });
     } catch (err) {
@@ -82,7 +83,7 @@ productController.createNewProduct = async (req: AdminRequest, res: Response) =>
        
        await productService.createNewProduct(data);
        res.send(
-        `<script>alert("Sucessful creation"); window.location.replace('/admin/product/all') </script>`
+        `<script>alert("Watch is added successfully"); window.location.replace('/admin/product/all') </script>`
        );
 
     } catch (err) {
