@@ -146,9 +146,11 @@ a:hover {
 
 /* ---------- home ---------- */
 .aw-home {
+  position: relative;
+  overflow: hidden;
   min-height: calc(100vh - 68px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 40px;
   padding: 40px 80px;
@@ -177,13 +179,21 @@ a:hover {
   display: flex;
   gap: 12px;
 }
+.aw-home > div:first-child {
+  position: relative;
+  z-index: 1;
+}
 .aw-home .animation-frame {
   display: flex;
   justify-content: center;
 }
+/* Twice the old 520px; it takes 520px of layout and bleeds past the edges */
 .aw-home .animation-wrapper {
-  width: 520px;
-  height: 520px;
+  flex: none;
+  width: 1040px;
+  height: 1040px;
+  margin: -260px 0;
+  transform: translateX(90px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -513,12 +523,14 @@ a:hover {
 
 @media (max-width: 900px) {
   .aw-home {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 40px 24px;
   }
   .aw-home .animation-wrapper {
-    width: 320px;
-    height: 320px;
+    width: 640px;
+    height: 640px;
+    margin: -160px 0;
+    transform: none;
   }
   .aw-stats,
   .aw-form .aw-row {
